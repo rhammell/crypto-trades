@@ -29,6 +29,15 @@ body p {
   font-size: 13px;
 }
 
+#warning {
+  font-size: 13px;
+  padding: 8px 12px;
+  margin: 1em 0;
+  background: #fff4e5;
+  border: 1px solid #f0b866;
+  border-radius: 3px;
+}
+
 #footer {
   margin-top: 0px;
 }

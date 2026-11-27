@@ -21,6 +21,27 @@ var trades = []
 // Init time offset
 var offset = 0;
 
+// Trades executed before this time are ignored
+var startTime = null;
+
+// Set time offset from Coinbase server time
+fetch('https://api.exchange.coinbase.com/time')
+  .then(function(response) {
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    return response.json();
+  })
+  .then(function(data) {
+    if (typeof data.epoch !== 'number') throw new Error('Invalid time response');
+    offset = data.epoch * 1000 - Date.now();
+    startTime = new Date(Date.now() + offset);
+  })
+  .catch(function(error) {
+    console.warn('Coinbase time request failed:', error);
+    d3.select('#warning')
+      .text('Could not sync with Coinbase server time. Please reload the page to try again.')
+      .attr('hidden', null);
+  });
+
 // SVG size params
 var margin = {top: 40, right: 1, bottom: 50, left: 65};
 var width = 960;
@@ -169,15 +190,12 @@ webSocket.onmessage = function (event) {
   // Process ticker messages
   if (data.type == 'ticker') {
 
-    // Add message data to trades
+    // Skip trades executed before the page loaded
     data.dateObj = new Date(data.time);
-    trades.push(data)
+    if (startTime === null || data.dateObj < startTime) return;
 
-    // Define offset
-    if (offset == 0) {
-      var now = new Date();
-      offset = data.dateObj.getTime() - now.getTime();
-    }
+    // Add message data to trades
+    trades.push(data)
   }
 }
 
