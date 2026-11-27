@@ -12,8 +12,7 @@ var product_ids = [
   "LTC-USD",
   "BCH-USD",
   "ZRX-USD",
-  "ALGO-USD",
-  "EOS-USD"
+  "ALGO-USD"
 ];
 
 // Init trade data
@@ -100,7 +99,7 @@ svg.append("g")
 d3.interval(updateChart, 20);
 
 // CBPro websocket url
-var url = 'wss://ws-feed.pro.coinbase.com';
+var url = 'wss://ws-feed.exchange.coinbase.com';
 var webSocket = new WebSocket(url);
 
 // Define websocket data to subscribe to 
